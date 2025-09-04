@@ -1,7 +1,8 @@
 {
   "name": "entropy-reset",
   "version": "1.0.0",
-  "main": "dist/entropy-reset.js",
+  "module": "dist/entropy-reset.es.js",
+  "types": "dist/entropy-reset.d.ts",
   "files": [
     "dist/entropy-reset.js"
   ],
@@ -25,6 +26,7 @@
     "typescript": "~5.8.3",
     "typescript-eslint": "^8.41.0",
     "vite": "^7.1.2",
+    "vite-plugin-dts": "^4.5.4",
     "vitest": "^3.2.4"
   },
   "dependencies": {

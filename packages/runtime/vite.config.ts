@@ -1,4 +1,5 @@
 import { defineConfig } from "vite";
+import dts from "vite-plugin-dts";
 
 export default defineConfig({
   build: {
@@ -6,7 +7,7 @@ export default defineConfig({
       entry: "./src/index.ts",
       name: "EntropyReset",
       formats: ["es"],
-      fileName: (format) => `entropy-reset.${format}.js`, // Имена файлов
+      fileName: (format) => `entropy-reset.${format}.js`,
     },
     rollupOptions: {
       output: {
@@ -14,4 +15,9 @@ export default defineConfig({
       },
     },
   },
+  plugins: [
+    dts({
+      insertTypesEntry: true,
+    }),
+  ],
 });

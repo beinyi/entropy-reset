@@ -26,7 +26,7 @@ function mapTextNodes(children: Array<Node | string>): Node[] {
   );
 }
 
-function hString(text: string): TextNode {
+export function hString(text: string): TextNode {
   return {
     value: text,
     type: "text",
