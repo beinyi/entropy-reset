@@ -54,7 +54,8 @@ export function setStyle(
   name: keyof StyleProperty,
   value: string | number
 ) {
-  element.style.setProperty(name, String(value));
+  // @ts-expect-error — TS не умеет маппить строку к CSS свойству
+  element.style[name] = value;
 }
 
 export function removeStyle(element: HTMLElement, name: string) {

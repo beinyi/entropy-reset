@@ -30,23 +30,23 @@ const reducers: ReducerMap<State, Events> = {
 const styles: Record<string, StyleProperty> = {
   container: {
     display: "grid",
-    "grid-template-columns": "repeat(2, 1fr)",
-    "grid-template-rows": "auto auto",
+    gridTemplateColumns: "repeat(2, 1fr)",
+    gridTemplateRows: "auto auto",
     gap: "10px",
-    "max-width": "400px",
+    maxWidth: "400px",
     margin: "0 auto",
   },
   h: {
-    "grid-column": "span 2",
-    "background-color": "lightblue",
+    gridColumn: "span 2",
+    backgroundColor: "lightblue",
     padding: "20px",
-    "text-align": "center",
+    textAlign: "center",
   },
   button: {
-    "background-color": "lightgreen",
+    backgroundColor: "lightgreen",
     padding: "20px",
-    "text-align": "center",
-    "font-size": "2rem",
+    textAlign: "center",
+    fontSize: "2rem",
   },
 };
 
