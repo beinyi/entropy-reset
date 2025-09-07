@@ -1,4 +1,5 @@
 import type {
+  ChildrenArray,
   ElementNode,
   FragmentNode,
   Node,
@@ -10,7 +11,7 @@ import { withoutNulls } from "./utils/arrays";
 export function h<T extends HTMLElement = HTMLElement>(
   tag: string,
   props: Partial<Props<T>> = {},
-  children: Array<Node | string | null> = []
+  children: ChildrenArray = []
 ): ElementNode<T> {
   return {
     tag,
@@ -20,8 +21,8 @@ export function h<T extends HTMLElement = HTMLElement>(
   };
 }
 
-function mapTextNodes(children: Array<Node | string>): Node[] {
-  return children.map((child) =>
+function mapTextNodes(children: ChildrenArray): Node[] {
+  return withoutNulls(children).map((child) =>
     typeof child === "string" ? hString(child) : child
   );
 }
@@ -33,7 +34,7 @@ export function hString(text: string): TextNode {
   };
 }
 
-export function hFragment(vNodes: Node[]): FragmentNode {
+export function hFragment(vNodes: ChildrenArray): FragmentNode {
   return {
     children: mapTextNodes(withoutNulls(vNodes)),
     type: "fragment",
