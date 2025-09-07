@@ -1,14 +1,10 @@
 import { createApp } from "entropy-reset";
 import { h } from "entropy-reset";
-import type { Emit, Reducer, StyleProperty } from "entropy-reset";
+import type { Emit, StyleProperty } from "entropy-reset";
+import type { ReducerMap } from "entropy-reset/dist/types/app.types";
 
 interface State {
   count: number;
-}
-
-interface ReducerMap {
-  increment: Reducer<State, number>;
-  decrement: Reducer<State, number>;
 }
 
 type Events = {
@@ -20,7 +16,7 @@ const state: State = {
   count: 0,
 };
 
-const reducers: ReducerMap = {
+const reducers: ReducerMap<State, Events> = {
   increment: (state, payload) => ({
     ...state,
     count: state.count + payload,
